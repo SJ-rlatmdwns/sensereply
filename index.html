@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>센스있는 답장 도우미</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span>💬</span>
+    <span class="logo-text">센스있는 답장 도우미</span>
+  </div>
+  <div class="tab-btns">
+    <button class="tab-btn active" onclick="switchTab('main')">✍️ 답장 생성</button>
+    <button class="tab-btn" onclick="switchTab('history')">🕐 히스토리</button>
+  </div>
+</header>
+
+<main>
+  <!-- Main View -->
+  <div id="view-main" class="view active">
+    <!-- Templates -->
+    <div class="panel" style="margin-bottom:20px;">
+      <div class="panel-title">💡 상황별 빠른 시작</div>
+      <div class="templates-row" id="tplGrid"></div>
+    </div>
+
+    <div class="grid">
+      <!-- Input Panel -->
+      <div class="panel">
+        <div class="panel-title">📝 메시지 입력</div>
+
+        <div class="section">
+          <label for="msgInput">받은 메시지</label>
+          <textarea id="msgInput" placeholder="답장하기 곤란한 메시지를 여기에 붙여넣으세요..." maxlength="500"
+            oninput="updateCharCount()"></textarea>
+          <div class="char-count" id="charCount">0 / 500</div>
+        </div>
+
+        <div class="section">
+          <label>상황 태그 <span style="color:var(--text-sub);font-weight:400">(복수 선택 가능)</span></label>
+          <div class="tags" id="tagGroup"></div>
+        </div>
+
+        <div class="section">
+          <label>답장 톤</label>
+          <div class="tone-group" id="toneGroup"></div>
+        </div>
+
+        <div class="error-box" id="errorBox"></div>
+        <button class="btn-generate" id="genBtn" onclick="generate()">
+          <span>✨</span> 답장 3개 생성하기
+        </button>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="panel">
+        <div class="panel-title">🎯 추천 답장</div>
+        <div id="resultsArea">
+          <div class="results-placeholder">
+            <div class="ph-icon">✉️</div>
+            <p>왼쪽에서 메시지를 입력하고<br>생성 버튼을 누르면 답장이 나타나요</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History View -->
+  <div id="view-history" class="view">
+    <div class="panel">
+      <div class="panel-title" style="display:flex;justify-content:space-between;align-items:center">
+        🕐 이전 기록
+        <button onclick="clearAll()" style="font-size:0.78rem;color:var(--text-sub);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;">전체 삭제</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
